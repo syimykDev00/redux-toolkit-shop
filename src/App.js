@@ -1,25 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import Header from './components/header/header'
+import Footer from './components/footer/footer';
+import {Routes, Route} from 'react-router-dom';
+import Product from './page/product/product'
+import Favorite from './page/favorite/favorite';
+import Basket from "./page/basket/basket";
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+      <>
+          <Header/>
+          <Routes>
+              <Route path={'/'} element={<Product/>}/>
+              <Route path={'/favorite'} element={<Favorite/>}/>
+              <Route path={'/basket'} element={<Basket/>}/>
+          </Routes>
+          <Footer/>
+      </>
+  )
 }
-
 export default App;
+
